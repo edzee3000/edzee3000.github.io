@@ -32,6 +32,7 @@ Hi~ I am an undergraduate student who enrolled in 2023 at the School of Artifici
 
 
 ## Personal Project
+- 2026.12: [ViRAP - Visual Representations for Reference-Guided Photographic Style](/virap/). A lightweight model that transfers a reference photo's color and tonal style while preserving scene structure and detail.
 - 2026.05: [NJU GPA Assessor](/njuai-gpa/) — An [open-source GPA calculator](https://github.com/edzee3000/njuai-gpa) for NJUAI students, supporting graduate recommendation and scholarship evaluation scenarios.
 - 2025.08: [VisionQASystem](https://github.com/edzee3000/VisionQASystem) — A multimodal financial document retrieval and visual QA system for the [“Huatai Securities Cup” AI+ Competition](https://www.nju.edu.cn/info/1056/453201.htm), using cross-modal retrieval and large vision models to analyze charts in financial reports.
 - 2025.08: [ASLRecognition](https://github.com/edzee3000/ASLRecognition) — A multimodal model for American Sign Language recognition, trained from the ground up with a Transformer Encoder–Decoder architecture and Squeezeformer optimization.

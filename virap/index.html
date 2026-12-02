@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ViRAP transfers color and tone from a reference photo with a 10.61M-parameter model. Browse real-photo results, quantization comparisons, and phone measurements.">
+  <title>ViRAP · Reference-Guided Photographic Style</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="./">ViRAP</a>
+      <nav aria-label="Page sections">
+        <a href="#examples">Examples</a><a href="#quality">Quality</a><a href="#deployment">Deployment</a>
+      </nav>
+      <a class="home-link" href="/">Personal homepage ↗</a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title"><span class="project-name">ViRAP</span>Visual Representations <span class="title-line">for Reference-Guided</span> <span class="title-line">Photographic Style</span></h1>
+        <p>Transfer the colors, light, and contrast of a reference photo while preserving the scene and its details.</p>
+        <div class="actions">
+          <a class="button primary" href="#examples">Explore results <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="https://huggingface.co/datasets/edzee3000/ViRAP/tree/main/petal-style-distillation-b16">Hugging Face <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-pair" aria-label="Reference, content, and ViRAP output for the kitten example">
+        <figure class="hero-content"><img src="https://huggingface.co/datasets/edzee3000/ViRAP/resolve/main/petal-style-distillation-b16/virap100/test_000094/content.webp" alt="Original photo of a kitten on a sofa" width="300" height="450"><figcaption>Content</figcaption></figure>
+        <figure class="hero-output"><img src="https://huggingface.co/datasets/edzee3000/ViRAP/resolve/main/petal-style-distillation-b16/virap100/test_000094/tiny_petal_full_b16_s29.webp" alt="Kitten photo after ViRAP transfers the reference palette" width="300" height="450"><figcaption>ViRAP</figcaption></figure>
+        <figure class="hero-reference"><img src="https://huggingface.co/datasets/edzee3000/ViRAP/resolve/main/petal-style-distillation-b16/virap100/test_000094/reference.webp" alt="Interior of a stone building with rows of wooden seating" width="450" height="300"><figcaption>Reference</figcaption></figure>
+      </div>
+    </section>
+    <dl class="highlights">
+      <div><dt>10.61M</dt><dd>Model parameters</dd></div>
+      <div><dt>9.74 MiB</dt><dd>4-bit weight file</dd></div>
+      <div><dt>148 ms</dt><dd>Xiaomi 17 CPU · FP32 P50</dd></div>
+    </dl>
+    <section class="section" id="examples" aria-labelledby="examples-title">
+      <div class="section-head">
+        <h2 id="examples-title">Explore the results</h2>
+        <p>Browse 100 ViRAP photos and 50 PST50 test cases. All shown ViRAP outputs use batch 16, PETAL style-vector distillation, ViRAP-50000 pretraining, and ViRAP-5000 post-training.</p>
+      </div>
+      <div class="browser">
+        <div class="filters">
+          <label>Dataset<select id="dataset" disabled><option value="virap100">ViRAP · 100 cases</option><option value="pst50">PST50 · 50 cases</option></select></label>
+          <label>Backbone<select id="backbone" disabled><option value="tiny">TinyMIM-T/16</option><option value="mae">MAE-B/16</option></select></label>
+          <label>Seed<select id="seed" disabled><option value="29">29</option><option value="17">17</option></select></label>
+          <div class="case-controls">
+            <button id="previous" type="button" aria-label="Previous case" disabled>←</button>
+            <label>Case<select id="case" disabled></select></label>
+            <button id="next" type="button" aria-label="Next case" disabled>→</button>
+          </div>
+        </div>
+        <p id="gallery-status" role="status">Loading the example index…</p>
+        <div id="gallery" class="gallery-grid"></div>
+        <noscript><p><a href="https://huggingface.co/datasets/edzee3000/ViRAP/tree/main/petal-style-distillation-b16">Browse the examples on Hugging Face.</a></p></noscript>
+      </div>
+    </section>
+    <section class="section" id="quality" aria-labelledby="quality-title">
+      <div class="section-head">
+        <h2 id="quality-title">Transfer quality</h2>
+        <p>TST2K measures perceptual quality and content preservation. A separate user study rates photographic quality on 50 image pairs.</p>
+      </div>
+      <div class="quality-panels">
+        <div class="panel">
+          <h3>TST2K benchmark</h3>
+          <p>2,000 image pairs</p>
+          <div class="scroll-table" tabindex="0">
+            <table>
+              <thead><tr><th scope="col">Model</th><th scope="col">Content ↑</th><th scope="col">Aesthetics ↑</th><th scope="col">LPIPS ↓</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">PETAL</th><td><strong>0.8375</strong></td><td>0.7392</td><td>0.0881</td></tr>
+                <tr><th scope="row">ViRAP-pretrain</th><td>0.8121</td><td>0.7468</td><td><strong>0.0867</strong></td></tr>
+                <tr><th scope="row">ViRAP-finetune</th><td>0.8216</td><td><strong>0.7501</strong></td><td>0.0869</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>User study</h3>
+          <p>50 image pairs · two raters · 5-point scale</p>
+          <div class="scroll-table" tabindex="0">
+            <table>
+              <thead><tr><th scope="col">Model</th><th scope="col">Tone ↑</th><th scope="col">Color ↑</th><th scope="col">Naturalness ↑</th><th scope="col">Overall ↑</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">PETAL</th><td>3.82</td><td>3.88</td><td>4.50</td><td>4.29</td></tr>
+                <tr><th scope="row">ViRAP-pretrain</th><td>3.80</td><td>3.88</td><td>4.54</td><td>4.30</td></tr>
+                <tr><th scope="row">ViRAP-finetune</th><td><strong>3.86</strong></td><td><strong>4.04</strong></td><td><strong>4.64</strong></td><td><strong>4.38</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <p class="note">The benchmark and user study report the original ViRAP-pretrain and ViRAP-finetune checkpoints. Deployment measurements below use the 10.61M TinyMIM-T/16 model.</p>
+    </section>
+    <section class="section" id="deployment" aria-labelledby="deployment-title">
+      <div class="section-head">
+        <h2 id="deployment-title">Quantization and device tests</h2>
+        <p>4-bit weights reduce the G32 weight file from 40.57 to 9.74 MiB. On 100 real-photo pairs, average PSNR against PETAL targets is 28.36 dB for FP32 and 28.51 dB for G32.</p>
+      </div>
+      <div class="panel">
+        <h3>RTX 2080 Ti</h3>
+        <p>One image pair per forward pass · fused GPU kernels for W4A16</p>
+        <div class="scroll-table" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Model</th><th scope="col">Weights (MiB)</th><th scope="col">Peak GPU memory (MiB)</th><th scope="col">P50 (ms)</th><th scope="col">PSNR (dB)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ViRAP FP32</th><td>40.57</td><td>67.98</td><td>25.56</td><td>28.36</td></tr>
+              <tr><th scope="row">W4A16 G16</th><td>10.30</td><td>37.70</td><td>34.03</td><td>28.44</td></tr>
+              <tr><th scope="row">W4A16 G32</th><td><strong>9.74</strong></td><td><strong>37.14</strong></td><td>28.40</td><td>28.51</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figure class="result">
+        <div class="wide-image"><a href="assets/quantization-cases-1-3.webp"><img src="assets/quantization-cases-1-3.webp" alt="Three photo sets comparing ViRAP FP32, G16 and G32 with PETAL targets and ICTone" loading="lazy"></a></div>
+        <ul class="image-key" aria-label="Image columns"><li>Reference</li><li>Content</li><li>PETAL target</li><li>ViRAP FP32</li><li>W4A16 G16</li><li>W4A16 G32</li><li>ICTone</li></ul>
+        <details><summary>Show two more quantization examples</summary>
+          <div class="wide-image"><a href="assets/quantization-cases-4-5.webp"><img src="assets/quantization-cases-4-5.webp" alt="Two more real-photo quantization comparisons in the same column order" loading="lazy"></a></div>
+          <ul class="image-key" aria-label="Image columns"><li>Reference</li><li>Content</li><li>PETAL target</li><li>ViRAP FP32</li><li>W4A16 G16</li><li>W4A16 G32</li><li>ICTone</li></ul>
+        </details>
+      </figure>
+      <div class="panel">
+        <h3>Xiaomi 17 CPU</h3>
+        <p>ONNX Runtime 1.24.3 · 4 threads · 384 × 256 content input · median of 40 timed runs after 10 warm-ups</p>
+        <div class="scroll-table" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Model</th><th scope="col">ONNX (MB)</th><th scope="col">Peak RSS (MiB)</th><th scope="col">P50 (ms)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">PETAL FP32</th><td>1,453.29</td><td>3,328.9</td><td>13,135.2</td></tr>
+              <tr><th scope="row">ViRAP FP32</th><td>45.16</td><td>389.53</td><td><strong>148.33</strong></td></tr>
+              <tr><th scope="row">ViRAP W4A16 G16</th><td>13.54</td><td>363.50</td><td>226.62</td></tr>
+              <tr><th scope="row">ViRAP W4A16 G32</th><td><strong>12.96</strong></td><td><strong>362.78</strong></td><td>223.07</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figure class="result">
+        <div class="wide-image"><a href="assets/mobile-results.webp"><img src="assets/mobile-results.webp" alt="Three on-device comparison examples with content, reference, ViRAP W4A16, ViRAP FP32, and PETAL" loading="lazy"></a></div>
+        <figcaption class="note">Xiaomi 17 outputs from the report’s earlier MAE-B/16 experiment.</figcaption>
+      </figure>
+    </section>
+  </main>
+  <footer class="shell footer"><a href="/">Shihang Zhu</a><span>ViRAP · Nanjing University</span><a href="#title">Back to top ↑</a></footer>
+</body>
+</html>
